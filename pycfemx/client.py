@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import re
 import ssl
+from datetime import date
 from typing import Optional, Union
 
 import aiohttp
@@ -43,6 +44,72 @@ from .exceptions import (
     CFESessionExpiredError,
 )
 from .models import Receipt, Service, ServiceInfo
+
+# Mapeo de meses en español a número
+MONTHS_ES = {
+    "ENE": 1, "FEB": 2, "MAR": 3, "ABR": 4,
+    "MAY": 5, "JUN": 6, "JUL": 7, "AGO": 8,
+    "SEP": 9, "OCT": 10, "NOV": 11, "DIC": 12,
+}
+
+
+def _parse_cfe_date(date_str: str) -> date | None:
+    """Parsear fecha en formato 'dd MMM yy' a objeto date.
+
+    Args:
+        date_str: Fecha en formato CFE (ej: '22 FEB 26')
+
+    Returns:
+        Objeto date o None si no se pudo parsear.
+    """
+    if not date_str:
+        return None
+
+    try:
+        parts = date_str.strip().upper().split()
+        if len(parts) != 3:
+            return None
+
+        day = int(parts[0])
+        month = MONTHS_ES.get(parts[1])
+        year = int(parts[2])
+
+        if month is None:
+            return None
+
+        # Asumir siglo 21 para años de 2 dígitos
+        if year < 100:
+            year += 2000
+
+        return date(year, month, day)
+    except (ValueError, IndexError):
+        return None
+
+
+def _parse_cfe_period(period_str: str) -> tuple[date | None, date | None]:
+    """Parsear período en formato 'dd MMM yy al dd MMM yy'.
+
+    Args:
+        period_str: Período en formato CFE (ej: '08 DIC 25 al 05 FEB 26')
+
+    Returns:
+        Tupla (fecha_inicio, fecha_fin) o (None, None) si no se pudo parsear.
+    """
+    if not period_str:
+        return None, None
+
+    try:
+        # Separar por " al " (con espacios)
+        parts = period_str.upper().split(" AL ")
+        if len(parts) != 2:
+            return None, None
+
+        start_date = _parse_cfe_date(parts[0].strip())
+        end_date = _parse_cfe_date(parts[1].strip())
+
+        return start_date, end_date
+    except (ValueError, IndexError):
+        return None, None
 
 
 class CFEClient:
@@ -372,6 +439,10 @@ class CFEClient:
                         )
                     )
 
+        # Parsear fechas
+        due_date_parsed = _parse_cfe_date(due_date)
+        consumption_start, consumption_end = _parse_cfe_period(consumption_period)
+
         return ServiceInfo(
             service_number=service_number,
             owner_name=owner_name,
@@ -382,6 +453,9 @@ class CFEClient:
             payment_status=payment_status,
             receipts=receipts,
             user_type=user_type,
+            due_date_parsed=due_date_parsed,
+            consumption_start=consumption_start,
+            consumption_end=consumption_end,
         )
 
     async def get_info(self, service_number: Optional[str] = None) -> ServiceInfo:

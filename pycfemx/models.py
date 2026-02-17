@@ -1,6 +1,7 @@
-"""Modelos de datos para CFE-MX."""
+"""Modelos de datos para PyCfeMx."""
 
 from dataclasses import dataclass, field
+from datetime import date
 from typing import Optional
 
 
@@ -64,3 +65,13 @@ class ServiceInfo:
 
     user_type: Optional[str] = None
     """Tipo de usuario (ej: 'CFECONTIGO')."""
+
+    # Campos parseados (fechas)
+    due_date_parsed: Optional[date] = None
+    """Fecha límite de pago parseada."""
+
+    consumption_start: Optional[date] = None
+    """Fecha de inicio del período de consumo."""
+
+    consumption_end: Optional[date] = None
+    """Fecha de fin del período de consumo."""
