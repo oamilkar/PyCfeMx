@@ -1,4 +1,4 @@
-# CFE-MX
+# PyCfeMx
 
 Cliente async Python para el portal de CFE (Comisión Federal de Electricidad) México.
 
@@ -7,7 +7,7 @@ Permite consultar información de servicios de electricidad desde el portal "Mi 
 ## Instalación
 
 ```bash
-pip install cfe-mx
+pip install pycfemx
 ```
 
 ## Uso
@@ -16,7 +16,7 @@ pip install cfe-mx
 
 ```python
 import asyncio
-from cfe_mx import CFEClient
+from pycfemx import CFEClient
 
 async def main():
     # Crear cliente e iniciar sesión
@@ -46,7 +46,7 @@ asyncio.run(main())
 
 ```python
 import asyncio
-from cfe_mx import CFEClient
+from pycfemx import CFEClient
 
 async def main():
     async with CFEClient() as client:
@@ -65,7 +65,7 @@ Un usuario de CFE puede tener varios servicios (domicilios) asociados a su cuent
 
 ```python
 import asyncio
-from cfe_mx import CFEClient
+from pycfemx import CFEClient
 
 async def main():
     async with CFEClient() as client:
@@ -89,7 +89,7 @@ asyncio.run(main())
 
 ```python
 import asyncio
-from cfe_mx import CFEClient
+from pycfemx import CFEClient
 
 async def main():
     async with CFEClient() as client:

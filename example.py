@@ -1,11 +1,11 @@
-"""Ejemplo de uso del paquete CFE-MX (async)."""
+"""Ejemplo de uso del paquete PyCfeMx (async)."""
 
 import asyncio
 import os
 
 from dotenv import load_dotenv
 
-from cfe_mx import CFEClient
+from pycfemx import CFEClient
 
 # Cargar credenciales desde .env
 load_dotenv()

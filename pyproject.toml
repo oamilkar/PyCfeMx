@@ -56,11 +56,11 @@ Issues = "https://github.com/oamilkar/cfe-mx/issues"
 
 [tool.hatch.build.targets.sdist]
 include = [
-    "/cfe_mx",
+    "/pycfemx",
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["cfe_mx"]
+packages = ["pycfemx"]
 
 [tool.ruff]
 target-version = "py310"
@@ -79,7 +79,7 @@ ignore = [
 ]
 
 [tool.ruff.isort]
-known-first-party = ["cfe_mx"]
+known-first-party = ["pycfemx"]
 
 [tool.mypy]
 python_version = "3.10"

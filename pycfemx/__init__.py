@@ -1,10 +1,10 @@
-"""CFE-MX: Cliente Python para el portal de CFE (Comisión Federal de Electricidad).
+"""PyCfeMx: Cliente Python para el portal de CFE (Comisión Federal de Electricidad).
 
 Este paquete permite consultar información de servicios de electricidad
 del portal Mi Espacio de CFE México.
 
 Ejemplo de uso:
-    >>> from cfe_mx import CFEClient
+    >>> from pycfemx import CFEClient
     >>>
     >>> with CFEClient() as client:
     ...     client.login("usuario", "password")
