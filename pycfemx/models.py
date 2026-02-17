@@ -51,11 +51,11 @@ class ServiceInfo:
     amount_due: str
     """Monto a pagar (ej: '$65')."""
 
-    consumption_period: str
-    """Período de consumo (ej: '10 DIC 25 al 09 FEB 26')."""
+    consumption_period_text: str
+    """Período de consumo en texto (ej: '10 DIC 25 al 09 FEB 26')."""
 
-    due_date: str
-    """Fecha límite de pago (ej: '26 FEB 26')."""
+    due_date_text: str
+    """Fecha límite de pago en texto (ej: '26 FEB 26')."""
 
     payment_status: str
     """Estado del recibo: VIGENTE, PAGADO o VENCIDO."""
@@ -67,7 +67,7 @@ class ServiceInfo:
     """Tipo de usuario (ej: 'CFECONTIGO')."""
 
     # Campos parseados (fechas)
-    due_date_parsed: Optional[date] = None
+    due_date: Optional[date] = None
     """Fecha límite de pago parseada."""
 
     consumption_start: Optional[date] = None
