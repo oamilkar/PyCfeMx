@@ -10,7 +10,7 @@ readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
 authors = [
-    { name = "Oscar Aguilar" }
+    { name = "OAmilkar" }
 ]
 keywords = [
     "cfe",
@@ -49,10 +49,10 @@ dev = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/oamilkar/cfe-mx"
-Documentation = "https://github.com/oamilkar/cfe-mx#readme"
-Repository = "https://github.com/oamilkar/cfe-mx.git"
-Issues = "https://github.com/oamilkar/cfe-mx/issues"
+Homepage = "https://github.com/oamilkar/PyCfeMx"
+Documentation = "https://github.com/oamilkar/PyCfeMx#readme"
+Repository = "https://github.com/oamilkar/PyCfeMx.git"
+Issues = "https://github.com/oamilkar/PyCfeMx/issues"
 
 [tool.hatch.build.targets.sdist]
 include = [
