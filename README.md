@@ -119,11 +119,14 @@ Ambos clientes exponen los mismos métodos. `CFEClient` es async, `CFESyncClient
 | `owner_name` | `str` | Nombre del titular |
 | `address` | `str` | Dirección del servicio |
 | `amount_due` | `str` | Monto a pagar (ej: "$65") |
-| `consumption_period` | `str` | Período de consumo |
-| `due_date` | `str` | Fecha límite de pago |
+| `consumption_period_text` | `str` | Período de consumo (ej: "10 DIC 25 al 09 FEB 26") |
+| `due_date_text` | `str` | Fecha límite de pago (ej: "26 FEB 26") |
 | `payment_status` | `str` | Estado: VIGENTE, PAGADO o VENCIDO |
 | `receipts` | `list[Receipt]` | Historial de recibos |
 | `user_type` | `str \| None` | Tipo de usuario (ej: "CFECONTIGO") |
+| `due_date` | `date \| None` | Fecha límite de pago parseada |
+| `consumption_start` | `date \| None` | Inicio del período de consumo |
+| `consumption_end` | `date \| None` | Fin del período de consumo |
 
 #### Receipt
 
