@@ -42,8 +42,8 @@ async def main() -> None:
             print(f"Dirección: {info.address}")
             print(f"Número de servicio: {info.service_number}")
             print(f"Monto a pagar: {info.amount_due}")
-            print(f"Período: {info.consumption_period}")
-            print(f"Fecha límite: {info.due_date}")
+            print(f"Período: {info.consumption_period_text}")
+            print(f"Fecha límite: {info.due_date_text}")
             print(f"Estado: {info.payment_status}")
 
             if info.receipts:

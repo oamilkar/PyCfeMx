@@ -1,6 +1,6 @@
 # PyCfeMx
 
-Cliente async Python para el portal de CFE (Comisión Federal de Electricidad) México.
+Cliente Python para el portal de CFE (Comisión Federal de Electricidad) México.
 
 Permite consultar información de servicios de electricidad desde el portal "Mi Espacio" de CFE.
 
@@ -12,37 +12,7 @@ pip install pycfemx
 
 ## Uso
 
-### Uso básico
-
-```python
-import asyncio
-from pycfemx import CFEClient
-
-async def main():
-    # Crear cliente e iniciar sesión
-    client = CFEClient()
-    await client.login("tu_usuario", "tu_password")
-
-    # Obtener lista de servicios
-    services = await client.get_services()
-    for service in services:
-        print(f"{service.alias}: {service.service_number}")
-
-    # Obtener información del servicio actual
-    info = await client.get_info()
-    print(f"Titular: {info.owner_name}")
-    print(f"Dirección: {info.address}")
-    print(f"Monto a pagar: {info.amount_due}")
-    print(f"Fecha límite: {info.due_date}")
-    print(f"Estado: {info.payment_status}")
-
-    # Cerrar sesión
-    await client.close()
-
-asyncio.run(main())
-```
-
-### Uso con async context manager
+### Async
 
 ```python
 import asyncio
@@ -53,10 +23,22 @@ async def main():
         await client.login("tu_usuario", "tu_password")
 
         # Obtener información de un servicio específico
-        info = await client.get_info("377101100886")
+        info = await client.get_info()
         print(f"Monto: {info.amount_due}")
 
 asyncio.run(main())
+```
+
+### Sync
+
+```python
+from pycfemx import CFESyncClient
+
+with CFESyncClient() as client:
+    client.login("tu_usuario", "tu_password")
+
+    info = client.get_info()
+    print(f"Monto: {info.amount_due}")
 ```
 
 ### Múltiples servicios
@@ -108,16 +90,16 @@ asyncio.run(main())
 
 ## API
 
-### CFEClient
+### CFEClient (async) / CFESyncClient (sync)
 
-#### Métodos (todos async)
+Ambos clientes exponen los mismos métodos. `CFEClient` es async, `CFESyncClient` es su equivalente síncrono.
 
 | Método | Descripción |
 |--------|-------------|
-| `await login(username, password)` | Inicia sesión en el portal de CFE |
-| `await get_services()` | Devuelve la lista de servicios disponibles |
-| `await get_info(service_number=None)` | Devuelve información del servicio especificado (o el actual) |
-| `await close()` | Cierra la sesión |
+| `login(username, password)` | Inicia sesión en el portal de CFE |
+| `get_services()` | Devuelve la lista de servicios disponibles |
+| `get_info(service_number=None)` | Devuelve información del servicio especificado (o el actual) |
+| `close()` | Cierra la sesión |
 
 ### Modelos
 
